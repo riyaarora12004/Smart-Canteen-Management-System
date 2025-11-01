@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Café India | Authentic Taste & Aroma</title>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="nav__header">
+          <div class="nav__logo"> 
+            <a href="#">
+              <img src="assets/logo.png" alt="logo"/>
+            </a>
+          </div>
+          <div class="nav__menu__btn" id="menu-btn">
+            <i class="ri-menu-3-line"></i>
+          </div>
+        </div>
+        <ul class="nav__links" id="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#booktable" class="book-table-btn">Book Table</a></li>
+          <a href="cart.html" class="cart-link">
+          <i class="ri-shopping-cart-2-fill"></i> Cart
+          </a>
+
+        </ul>
+      </nav>
+
+      <div class="section__container header__container" id="home">
+        <h1>Freshly Brewed Coffee & Authentic Indian Flavors</h1>
+        <p>
+          Experience the warmth of Indian café culture with perfectly brewed
+          coffee, masala chai, and mouth-watering Indian snacks — all made with
+          love and tradition.
+        </p>
+        <div class="header__btns">
+          <button class="btn" onclick="scrollToMenu()">Order Now</button>
+          <a href="#booktable"><button class="btn">Book Table</button></a>
+        </div>
+      </div>
+    </header>
+
+<!-- MENU SECTION -->
+<section class="menu" id="menu">
+  <div class="section__container menu__container">
+    <h2 class="section__header">Our Popular Dishes</h2>
+    <a href="#">
+      View All
+      <i class="ri-arrow-right-long-line"></i>
+    </a>
+
+    <div class="menu__grid">
+
+      <!-- 1️⃣ Masala Chai with Samosa -->
+      <div class="menu__card">
+        <div class="menu__image">
+          <img src="assets/menu-1.jpg" alt="Masala Chai with Samosa" />
+          <div class="menu__overlay">
+            <p>Perfectly spiced chai paired with crispy samosas for the ultimate evening snack.</p>
+          </div>
+        </div>
+        <div class="menu__card__content">
+          <h4>Masala Chai with Samosa</h4>
+          <h3>₹60</h3>
+          <button class="add-to-cart" data-name="Masala Chai with Samosa" data-price="60">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- 2️⃣ Paneer Tikka Sandwich -->
+      <div class="menu__card">
+        <div class="menu__image">
+          <img src="assets/menu-2.jpg" alt="Paneer Tikka Sandwich" />
+          <div class="menu__overlay">
+            <p>Grilled to perfection with smoky paneer and tangy chutney layers.</p>
+          </div>
+        </div>
+        <div class="menu__card__content">
+          <h4>Paneer Tikka Sandwich</h4>
+          <h3>₹120</h3>
+          <button class="add-to-cart" data-name="Paneer Tikka Sandwich" data-price="120">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- 3️⃣ Cold Coffee with Ice Cream -->
+      <div class="menu__card">
+        <div class="menu__image">
+          <img src="assets/menu-3.jpg" alt="Cold Coffee with Ice Cream" />
+          <div class="menu__overlay">
+            <p>Creamy, frothy, and topped with a scoop of vanilla delight.</p>
+          </div>
+        </div>
+        <div class="menu__card__content">
+          <h4>Cold Coffee with Ice Cream</h4>
+          <h3>₹150</h3>
+          <button class="add-to-cart" data-name="Cold Coffee with Ice Cream" data-price="150">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- 4️⃣ Pav Bhaji -->
+      <div class="menu__card">
+        <div class="menu__image">
+          <img src="assets/menu-4.jpg" alt="Pav Bhaji" />
+          <div class="menu__overlay">
+            <p>Mumbai’s favorite buttery street-style pav bhaji full of spice and flavor.</p>
+          </div>
+        </div>
+        <div class="menu__card__content">
+          <h4>Pav Bhaji</h4>
+          <h3>₹130</h3>
+          <button class="add-to-cart" data-name="Pav Bhaji" data-price="130">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+    </div>
+    
+  </div>
+</section>
+
+    <!-- BOOK TABLE -->
+<section id="booktable" class="book">
+  <div class="section__container book__container">
+    <form id="bookingForm">
+      <h4>Reserve Your Table</h4>
+
+      <div class="input__row">
+        <div class="input__group">
+          <label for="first_name">FIRST NAME</label>
+          <input type="text" id="first_name" placeholder="Enter your first name" required />
+        </div>
+        <div class="input__group">
+          <label for="last_name">LAST NAME</label>
+          <input type="text" id="last_name" placeholder="Enter your last name" required />
+        </div>
+      </div>
+
+      <div class="input__row">
+        <div class="input__group">
+          <label for="email">EMAIL</label>
+          <input type="email" id="email" placeholder="Enter your email" required />
+        </div>
+      </div>
+
+      <div class="input__row">
+        <div class="input__group">
+          <label for="date">DATE</label>
+          <input type="date" id="date" required />
+        </div>
+        <div class="input__group">
+          <label for="persons">NO. OF PERSONS</label>
+          <input type="number" id="persons" placeholder="2" required />
+        </div>
+      </div>
+
+      <div class="input__row">
+        <button class="btn" type="submit">BOOK NOW</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+    <!-- ABOUT US -->
+    <section class="section__container about__container" id="about">
+      <div class="about__image">
+        <img src="assets/about.jpg" alt="about" />
+      </div>
+      <div class="about__content">
+        <h2 class="section__header">About Café India</h2>
+        <div>
+          <p>
+            At Café India, we bring you a blend of traditional Indian tastes and
+            modern café comfort. From cutting chai to espresso, and samosa to
+            sandwiches — we have something for every craving.
+          </p>
+          <p>
+            Our café is more than just food — it’s a cozy corner for
+            conversations, creativity, and connection over a cup of warmth.
+          </p>
+          <div class="about__btn">
+            <button class="btn">READ MORE</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="section__container footer__container">
+        <div class="footer__col">
+          <a href="#" class="footer__logo">
+            <img src="assets/logo.jpg" alt="logo" />
+          </a>
+        </div>
+        <div class="footer__col">
+          <h4>Specials</h4>
+          <ul class="footer__links">
+            <li><a href="#">South Indian Breakfast</a></li>
+            <li><a href="#">Evening Chai Combos</a></li>
+            <li><a href="#">Weekend Specials</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Explore</h4>
+          <ul class="footer__links">
+            <li><a href="#">Menu</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#">Catering</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Follow Us</h4>
+          <ul class="footer__links">
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bar">
+        © 2025 Café India | All Rights Reserved
+      </div>
+    </footer>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
+

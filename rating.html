@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rate Your Order</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      font-size: 50px;
+      cursor: pointer;
+      margin: 20px 0;
+    }
+
+    .star {
+      color: #ccc;
+      transition: color 0.2s;
+    }
+
+    .star.selected {
+      color: gold;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h2>Rate Your Delivery Experience</h2>
+
+  <div class="stars" id="stars">
+    <span class="star" data-value="1">★</span>
+    <span class="star" data-value="2">★</span>
+    <span class="star" data-value="3">★</span>
+    <span class="star" data-value="4">★</span>
+    <span class="star" data-value="5">★</span>
+  </div>
+
+  <button id="submitBtn">Submit Rating</button>
+
+  <script>
+    const stars = document.querySelectorAll(".star");
+    const submitBtn = document.getElementById("submitBtn");
+    let selectedRating = 0;
+
+    // Handle both desktop & mobile clicks
+    stars.forEach((star) => {
+      ["click", "touchstart"].forEach((eventType) => {
+        star.addEventListener(eventType, () => {
+          selectedRating = star.getAttribute("data-value");
+          stars.forEach((s) => s.classList.remove("selected"));
+          star.classList.add("selected");
+        });
+      });
+    });
+
+    // Extract order ID from URL (e.g., rating.html?orderId=12)
+    const urlParams = new URLSearchParams(window.location.search);
+    const orderId = urlParams.get("orderId");
+
+    submitBtn.addEventListener("click", async () => {
+      if (!selectedRating) {
+        alert("Please select a rating before submitting!");
+        return;
+      }
+
+      if (!orderId) {
+        alert("Order ID missing in URL!");
+        return;
+      }
+
+      try {
+        const response = await fetch("/rate-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ orderId, rating: selectedRating }),
+        });
+
+        if (response.ok) {
+          alert("Thanks for rating your delivery!");
+        } else {
+          alert("Error submitting rating. Please try again later.");
+        }
+      } catch (err) {
+        alert("Network error — please check your connection.");
+      }
+    });
+  </script>
+</body>
+</html>
